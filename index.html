@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gulf Gratuity Calculator: UAE and Oman end-of-service benefit</title>
+  <meta name="description" content="Free calculator for end-of-service gratuity in the UAE (Article 51, Decree-Law 33/2021) and Oman (Royal Decree 53/2023). Runs in your browser, nothing is sent anywhere.">
+  <meta property="og:title" content="Gulf Gratuity Calculator (UAE and Oman)">
+  <meta property="og:description" content="Work out end-of-service gratuity with the legal rule shown step by step. English and Arabic.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <h1 data-i18n="title">Gulf Gratuity Calculator</h1>
+    <button id="lang" type="button" aria-label="Switch language">العربية</button>
+  </header>
+
+  <main>
+    <p class="lead" data-i18n="lead">End-of-service gratuity for private-sector employees in the UAE and for non-Omani employees in Oman. Your numbers stay on this device.</p>
+
+    <form id="form" class="card" novalidate>
+      <fieldset class="seg">
+        <legend data-i18n="country">Country</legend>
+        <label><input type="radio" name="country" value="UAE" checked> <span data-i18n="uae">UAE</span></label>
+        <label><input type="radio" name="country" value="OM"> <span data-i18n="oman">Oman</span></label>
+      </fieldset>
+
+      <label class="field"><span data-i18n="basic">Last basic monthly wage</span>
+        <input id="basic" type="number" min="0" step="0.001" inputmode="decimal" required placeholder="3000">
+        <small data-i18n="basicHint">Basic wage only. Housing and other allowances are not included.</small>
+      </label>
+      <div class="row">
+        <label class="field"><span data-i18n="start">First working day</span><input id="start" type="date" required></label>
+        <label class="field"><span data-i18n="end">Last working day</span><input id="end" type="date" required></label>
+      </div>
+      <label class="field"><span data-i18n="unpaid">Unpaid absence days</span>
+        <input id="unpaid" type="number" min="0" step="1" value="0">
+      </label>
+      <label class="field uae-only"><span data-i18n="daily">Daily wage based on</span>
+        <select id="dailyBase">
+          <option value="30" data-i18n="d30">Basic ÷ 30 (common practice)</option>
+          <option value="calendar" data-i18n="d365">Basic × 12 ÷ 365</option>
+        </select>
+      </label>
+      <p id="error" class="error" role="alert" hidden></p>
+      <button type="submit" class="primary" data-i18n="calc">Calculate</button>
+    </form>
+
+    <section id="out" class="card" hidden aria-live="polite">
+      <h2 data-i18n="result">Your estimate</h2>
+      <p class="total"><span id="total">0</span> <span id="cur"></span></p>
+      <p id="summary" class="muted"></p>
+      <table id="lines"><thead><tr><th data-i18n="part">Part</th><th data-i18n="years">Years</th><th data-i18n="amount">Amount</th></tr></thead><tbody></tbody></table>
+      <p id="note" class="note" hidden></p>
+      <div class="actions">
+        <button type="button" id="print" data-i18n="print">Print</button>
+        <button type="button" id="copy" data-i18n="copy">Copy summary</button>
+      </div>
+    </section>
+
+    <section class="card rules">
+      <h2 data-i18n="rulesTitle">The rules used</h2>
+      <div data-i18n-html="rulesUAE"></div>
+      <div data-i18n-html="rulesOM"></div>
+      <p class="muted" data-i18n="disclaimer">This is an estimate, not legal advice. Contracts, unpaid salary, notice pay and leave balance are not included. Check with the Ministry or a lawyer for your case.</p>
+    </section>
+  </main>
+
+  <footer>Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/gulf-gratuity-calculator">Source on GitHub</a> · MIT</footer>
+  <script src="gratuity.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

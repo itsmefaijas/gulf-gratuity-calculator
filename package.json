@@ -1,0 +1,9 @@
+{
+  "name": "gulf-gratuity-calculator",
+  "version": "1.0.0",
+  "description": "UAE and Oman end-of-service gratuity calculator that runs in the browser",
+  "license": "MIT",
+  "author": "Faijas Thacharakkal",
+  "private": true,
+  "scripts": { "test": "node --test" }
+}
