@@ -93,3 +93,11 @@ footer a{color:var(--blue);font-weight:600}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media print{.top{position:static;background:#fff;color:#000;border:0}.top button,form,.actions,footer{display:none}.card{border:0;box-shadow:none}body{background:#fff;color:#000}.total{color:#000;background:none}}
+
+/* v3 features */
+.extras{margin:1rem 0;border:1px dashed var(--line);border-radius:var(--r-sm);padding:.6rem 1rem;background:color-mix(in srgb,var(--blue) 3%,transparent)}
+.extras summary{cursor:pointer;font-weight:650;padding:.3rem 0}
+.extras[open] summary{margin-bottom:.4rem}
+tfoot th{color:var(--text);font-size:1rem;text-transform:none;letter-spacing:0;border-bottom:0;padding-top:.8rem}
+#settleBox h3,#out h3{margin:1.3rem 0 .2rem;font-size:1rem}
+.toast{position:fixed;inset-inline:0;bottom:1.2rem;margin:auto;width:max-content;max-width:90vw;background:var(--navy);color:#fff;padding:.6rem 1rem;border-radius:999px;box-shadow:var(--shadow-lg);font-weight:600;z-index:50}

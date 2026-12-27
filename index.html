@@ -49,6 +49,22 @@
           <option value="calendar" data-i18n="d365">Basic × 12 ÷ 365</option>
         </select>
       </label>
+      <details class="extras">
+        <summary data-i18n="extrasTitle">Final settlement (optional)</summary>
+        <p class="muted" data-i18n="extrasLead">Add other dues to see the full amount you can expect on your last day.</p>
+        <label class="field"><span data-i18n="gross">Gross monthly wage</span>
+          <input id="gross" type="number" min="0" step="0.001" inputmode="decimal" placeholder="4500">
+          <small data-i18n="grossHint">Basic plus allowances. Used for notice pay and pending salary. Leave empty to use the basic wage.</small>
+        </label>
+        <div class="row">
+          <label class="field"><span data-i18n="leave">Unused annual leave days</span><input id="leaveDays" type="number" min="0" step="0.5" value="0"></label>
+          <label class="field"><span data-i18n="notice">Notice period days paid</span><input id="noticeDays" type="number" min="0" step="1" value="0"></label>
+        </div>
+        <div class="row">
+          <label class="field"><span data-i18n="salary">Pending salary days</span><input id="salaryDays" type="number" min="0" step="1" value="0"></label>
+          <label class="field"><span data-i18n="deduct">Deductions (loans, advances)</span><input id="deductions" type="number" min="0" step="0.001" value="0"></label>
+        </div>
+      </details>
       <p id="error" class="error" role="alert" hidden></p>
       <button type="submit" class="primary" data-i18n="calc">Calculate</button>
     </form>
@@ -59,9 +75,19 @@
       <p id="summary" class="muted"></p>
       <table id="lines"><thead><tr><th data-i18n="part">Part</th><th data-i18n="years">Years</th><th data-i18n="amount">Amount</th></tr></thead><tbody></tbody></table>
       <p id="note" class="note" hidden></p>
+      <p id="tenure" class="muted"></p>
+      <div id="settleBox" hidden>
+        <h3 data-i18n="settleTitle">Final settlement estimate</h3>
+        <table id="settle"><tbody></tbody><tfoot><tr><th data-i18n="settleTotal">Total on your last day</th><th id="settleTotal"></th></tr></tfoot></table>
+      </div>
+      <h3 data-i18n="projTitle">If you stay longer</h3>
+      <table id="proj"><thead><tr><th data-i18n="projEnd">Last day</th><th data-i18n="amount">Amount</th></tr></thead><tbody></tbody></table>
       <div class="actions">
         <button type="button" id="print" data-i18n="print">Print</button>
         <button type="button" id="copy" data-i18n="copy">Copy summary</button>
+        <button type="button" id="share" data-i18n="share">Copy share link</button>
+        <button type="button" id="csv" data-i18n="csv">Download CSV</button>
+        <button type="button" id="reset" data-i18n="reset">Clear</button>
       </div>
     </section>
 

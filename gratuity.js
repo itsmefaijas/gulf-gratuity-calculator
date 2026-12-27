@@ -130,11 +130,75 @@
     return result;
   }
 
+
+  /** Calendar length between two dates as { years, months, days }, counting the last day. */
+  function tenure(start, end) {
+    var a = new Date(parseDate(start)), b = new Date(parseDate(end) + DAY_MS);
+    if (b <= a) throw new Error('End date is before start date');
+    var y = b.getUTCFullYear() - a.getUTCFullYear();
+    var m = b.getUTCMonth() - a.getUTCMonth();
+    var d = b.getUTCDate() - a.getUTCDate();
+    if (d < 0) {
+      m -= 1;
+      d += new Date(Date.UTC(b.getUTCFullYear(), b.getUTCMonth(), 0)).getUTCDate();
+    }
+    if (m < 0) { y -= 1; m += 12; }
+    return { years: y, months: m, days: d };
+  }
+
+  /** Add whole years to a YYYY-MM-DD date. Feb 29 falls back to Feb 28. */
+  function addYears(date, n) {
+    var d = new Date(parseDate(date));
+    var y = d.getUTCFullYear() + n, mo = d.getUTCMonth(), day = d.getUTCDate();
+    var last = new Date(Date.UTC(y, mo + 1, 0)).getUTCDate();
+    var t = new Date(Date.UTC(y, mo, Math.min(day, last)));
+    return t.toISOString().slice(0, 10);
+  }
+
+  /**
+   * Final settlement estimate on top of the gratuity.
+   * extras: { gross, leaveDays, noticeDays, salaryDays, deductions }
+   * Unused leave is paid at the daily basic wage. Notice pay and pending salary use the
+   * daily gross wage (gross / 30); gross falls back to basic when it is not given.
+   */
+  function settlement(result, basic, extras) {
+    extras = extras || {};
+    basic = checkWage(basic);
+    var gross = Number(extras.gross) > 0 ? Number(extras.gross) : basic;
+    var dailyBasic = result && result.dailyWage ? result.dailyWage : basic / 30;
+    var dailyGross = gross / 30;
+    function n(v) { v = Number(v); return isFinite(v) && v > 0 ? v : 0; }
+    var parts = [
+      { key: 'gratuity', amount: round(result ? result.total : 0, 3) },
+      { key: 'leave', days: n(extras.leaveDays), amount: round(n(extras.leaveDays) * dailyBasic, 3) },
+      { key: 'notice', days: n(extras.noticeDays), amount: round(n(extras.noticeDays) * dailyGross, 3) },
+      { key: 'salary', days: n(extras.salaryDays), amount: round(n(extras.salaryDays) * dailyGross, 3) },
+      { key: 'deductions', amount: -round(n(extras.deductions), 3) }
+    ];
+    var total = 0;
+    parts.forEach(function (p) { total += p.amount; });
+    return { parts: parts, total: round(total, 3) };
+  }
+
+  /** Gratuity if the employee stays 1, 2 and 3 more years at the same basic wage. */
+  function projection(opts, yearsAhead) {
+    var out = [];
+    (yearsAhead || [1, 2, 3]).forEach(function (n) {
+      var o = {}; for (var k in opts) o[k] = opts[k];
+      o.end = addYears(opts.end, n);
+      out.push({ yearsAhead: n, end: o.end, total: calculate(o).total });
+    });
+    return out;
+  }
+
   function calculate(opts) {
     if (opts.country === 'UAE') return uae(opts);
     if (opts.country === 'OM' || opts.country === 'Oman') return oman(opts);
     throw new Error('Country must be UAE or OM');
   }
 
-  return { serviceDays: serviceDays, uae: uae, oman: oman, calculate: calculate, OMAN_NEW_LAW_START: OMAN_NEW_LAW_START };
+  return {
+    serviceDays: serviceDays, tenure: tenure, addYears: addYears, uae: uae, oman: oman, calculate: calculate,
+    settlement: settlement, projection: projection, OMAN_NEW_LAW_START: OMAN_NEW_LAW_START
+  };
 });

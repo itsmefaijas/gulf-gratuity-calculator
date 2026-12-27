@@ -9,7 +9,12 @@ Free, private calculator for **end-of-service gratuity** in the **UAE** and **Om
 - Oman (non-Omani employees): Royal Decree 53/2023, with service before 31 July 2023 under the old law (Royal Decree 35/2003)
 - Handles unpaid absence, part years, the UAE two-year cap, and the Oman old/new law split
 - Runs fully in the browser. Nothing is sent to a server
-- Print and copy summary, dark mode, mobile friendly
+- **Final settlement estimate**: add unused leave, notice pay, pending salary and deductions to see the full amount for your last day
+- **Length of service** in years, months and days
+- **If you stay longer**: the gratuity for leaving 1, 2 or 3 years later
+- **Share link**: copy a link that opens with the same numbers filled in
+- **CSV download** of the breakdown, plus print and copy summary
+- Remembers your last inputs on this device, dark mode, mobile friendly
 
 ## The rules
 
@@ -34,7 +39,7 @@ Open `index.html` in a browser. No build step.
 node --test
 ```
 
-The calculation logic lives in `gratuity.js` and has no DOM code, so it can be reused in other projects.
+The calculation logic (`calculate`, `settlement`, `tenure`, `projection`) lives in `gratuity.js` and has no DOM code, so it can be reused in other projects.
 
 ## License
 
