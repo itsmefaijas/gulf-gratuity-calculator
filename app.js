@@ -78,7 +78,7 @@
   function t(k) { return T[lang][k]; }
   function fmt(s, o) { return s.replace(/\{(\w+)\}/g, function (_, k) { return o[k]; }); }
   function country() { return document.querySelector('input[name=country]:checked').value; }
-  function cur() { return country() === 'UAE' ? 'AED' : 'OMR'; }
+  function cur() { return country() === 'UAE' ? 'AED' : 'RO'; }
   function money(n) {
     var dp = country() === 'UAE' ? 2 : 3;
     return Number(n).toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
