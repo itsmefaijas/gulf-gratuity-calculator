@@ -43,4 +43,4 @@ The calculation logic (`calculate`, `settlement`, `tenure`, `projection`) lives 
 
 ## License
 
-MIT © Faijas Thacharakkal
+MIT © Faijas · AutoTechServe
